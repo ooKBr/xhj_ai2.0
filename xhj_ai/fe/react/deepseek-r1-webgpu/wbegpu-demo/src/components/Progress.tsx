@@ -2,7 +2,7 @@
 // 函数接受参数， 复用组件的时候，进度、文件、大小不一样 
 // 组件的属性 html 属性的方式传过来的 props
 
-function formatBytes(size) {
+function formatBytes(size: number) {
   // 计算应该用哪个单位（0=B, 1=kB, 2=MB...），size为0时直接用B
   // 几次方 
   const i = size == 0 ? 0 : Math.floor(Math.log(size) / Math.log(1024));
@@ -15,7 +15,14 @@ function formatBytes(size) {
   );
 }
 
-const  Progress = ({ text, percentage, total }) => {
+// 组件 props 的类型（父子组件传参的契约）
+type ProgressProps = {
+  text: string        // 文件名
+  percentage: number  // 下载百分比
+  total: number       // 文件总大小（字节）
+}
+
+const  Progress = ({ text, percentage, total }: ProgressProps) => {
   // console.log(text, percentage, total);
   // es6+ 编程风格 
   percentage ??= 0;
